@@ -1,0 +1,11 @@
+# Tema do design system NovaDrive (modo claro — paleta validada do skill dataviz).
+[theme]
+base = "light"
+primaryColor = "#257de0"
+backgroundColor = "#f9f9f9"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#191919"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
