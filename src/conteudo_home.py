@@ -5,6 +5,11 @@ novadrivemotors.com.br). Nada aqui é inventado: os textos factuais são os
 oficiais (inteiros ou trechos), e os destaques numéricos são *derivados*
 deste conteúdo (contagem de modelos, menor preço), nunca digitados à mão.
 Teste: tests/test_home.py confere modelos, preços e trechos contra o arquivo.
+
+Fotos: 6 modelos e os próximos lançamentos usam as fotos enviadas pelo
+responsável do projeto em 16/12/2026 (JPEG 832×468, originais sem
+recompressão). AgileXplorer e WorkMaster mantêm a foto do site oficial, porque
+nenhuma foto nova é da mesma categoria (decisão do responsável).
 """
 
 from __future__ import annotations
@@ -34,14 +39,14 @@ MODELOS: tuple[Modelo, ...] = (
         "Esta SUV média oferece um equilíbrio perfeito entre conforto e "
         "versatilidade. Equipada com tecnologia avançada, é perfeita para "
         "famílias que procuram aventura com estilo e segurança.",
-        350_000, "modelo-voyageroamer.webp",
+        350_000, "modelo-voyageroamer.jpg",
     ),
     Modelo(
         "EcoPrestige", "SUV Premium Híbrida",
         "Uma SUV premium híbrida que define novos padrões em luxo e "
         "sustentabilidade. Com um interior requintado e desempenho excepcional, "
         "proporciona uma experiência de condução silenciosa e eficiente.",
-        500_000, "modelo-ecoprestige.webp",
+        500_000, "modelo-ecoprestige.jpg",
     ),
     Modelo(
         "WorkMaster", "Camionete Média",
@@ -55,29 +60,51 @@ MODELOS: tuple[Modelo, ...] = (
         "Esta camionete de cabine dupla combina funcionalidade e conforto. Ideal "
         "para quem precisa de um veículo de trabalho versátil durante a semana e "
         "uma opção confortável para a família nos fins de semana.",
-        320_000, "modelo-doubleduty.webp",
+        320_000, "modelo-doubleduty.jpg",
     ),
     Modelo(
         "SpeedFury", "Superesportivo",
         "Um superesportivo que oferece desempenho excepcional e um design "
         "arrojado. Com uma aceleração impressionante e manuseio preciso, é a "
         "escolha perfeita para os entusiastas da velocidade.",
-        800_000, "modelo-speedfury.webp",
+        800_000, "modelo-speedfury.jpg",
     ),
     Modelo(
         "TrailConqueror", "Off-road",
         "Projetado para os aventureiros, este veículo off-road combina "
         "durabilidade e capacidade. Pronto para enfrentar qualquer terreno, "
         "oferece uma experiência emocionante em trilhas e caminhos desafiadores.",
-        400_000, "modelo-trailconqueror.webp",
+        400_000, "modelo-trailconqueror.jpg",
     ),
     Modelo(
         "ElegantCruise", "Sedã",
         "Um sedã elegante que se destaca pelo conforto e desempenho. Com um "
         "design sofisticado e recursos tecnológicos de ponta, oferece uma viagem "
         "tranquila e luxuosa, seja para negócios ou lazer.",
-        300_000, "modelo-elegantcruise.webp",
+        300_000, "modelo-elegantcruise.jpg",
     ),
+)
+
+
+@dataclass(frozen=True)
+class Lancamento:
+    """Próximo lançamento: só nome e foto (não há preço nem ficha divulgados)."""
+
+    nome: str
+    imagem: str          # arquivo em static/img/
+
+
+# Nomes como o responsável do projeto deu às fotos (16/12/2026). Ordem:
+# superesportivos, cupês e motos.
+LANCAMENTOS: tuple[Lancamento, ...] = (
+    Lancamento("Royal Ruby Emerus", "lancamento-royal-ruby-emerus.jpg"),
+    Lancamento("Seaspray Emerus", "lancamento-seaspray-emerus.jpg"),
+    Lancamento("Dantes Vitello", "lancamento-dantes-vitello.jpg"),
+    Lancamento("Zion", "lancamento-zion.jpg"),
+    Lancamento("Sentinel 85", "lancamento-sentinel-85.jpg"),
+    Lancamento("Alvino V1", "lancamento-alvino-v1.jpg"),
+    Lancamento("Emilios Lectro", "lancamento-emilios-lectro.jpg"),
+    Lancamento("Booty FCR 1000", "lancamento-booty-fcr-1000.jpg"),
 )
 
 # Trechos oficiais (frases inteiras do conteúdo).

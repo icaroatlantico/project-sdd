@@ -1,7 +1,7 @@
 """HTML da homepage NovaDrive Motors (spec 05). Função pura, sem Streamlit.
 
-Estrutura: sub-navegação · hero · tecnologia · modelos · presença global ·
-manifesto · contato · rodapé. Estilos em `estilos.css_home()` (classes
+Estrutura: sub-navegação · hero · tecnologia · modelos · próximos lançamentos ·
+presença global · manifesto · contato · rodapé. Estilos em `estilos.css_home()` (classes
 `nd-*`). O HTML é renderizado com `st.html` (sanitizado, sem iframe, sem JS).
 """
 
@@ -15,6 +15,8 @@ from src.ui.componentes import esc, icone
 from src.ui.tokens import CORES_SEMANTICAS as C
 
 IMG = "app/static/img"
+# Fotos de veículo em 16:9 (as novas têm 832×468; width/height só reservam a proporção).
+FOTO_LARGURA, FOTO_ALTURA = 832, 468
 
 # Traços dos ícones (24x24). Viram <img> decorativo via `componentes.icone`,
 # porque o sanitizador do `st.html` remove <svg> inline.
@@ -56,6 +58,7 @@ def _seta(cor: str) -> str:
 _SECOES = (
     ("tecnologia", "Tecnologia"),
     ("modelos", "Modelos"),
+    ("lancamentos", "Lançamentos"),
     ("presenca", "Presença global"),
     ("contato", "Contato"),
 )
@@ -107,7 +110,7 @@ def _hero() -> str:
       <div class="nd-numeros nd-anim nd-anim--4">{numeros_html}</div>
     </div>
     <figure class="nd-hero__visual nd-anim nd-anim--2">
-      <img src="{IMG}/hero-speedfury.webp" alt="{esc(destaque.nome)}, {esc(destaque.categoria.lower())} NovaDrive" width="786" height="550">
+      <img src="{IMG}/{destaque.imagem}" alt="{esc(destaque.nome)}, {esc(destaque.categoria.lower())} NovaDrive" width="{FOTO_LARGURA}" height="{FOTO_ALTURA}">
       <figcaption class="nd-hero__legenda">
         <div><strong>{esc(destaque.nome)}</strong><span>{esc(destaque.categoria)} · {esc(formatar_moeda(destaque.preco, casas=0))}</span></div>
         <span class="nd-pilula"><i></i>Tecnologia autônoma</span>
@@ -148,7 +151,7 @@ def _tecnologia() -> str:
 def _card_modelo(m: conteudo.Modelo) -> str:
     return f"""<article class="nd-modelo">
   <div class="nd-modelo__foto">
-    <img src="{IMG}/{m.imagem}" alt="{esc(m.nome)} — {esc(m.categoria)}" loading="lazy" width="720" height="405">
+    <img src="{IMG}/{m.imagem}" alt="{esc(m.nome)} — {esc(m.categoria)}" loading="lazy" width="{FOTO_LARGURA}" height="{FOTO_ALTURA}">
     <span class="nd-pilula">{esc(m.categoria)}</span>
   </div>
   <div class="nd-modelo__corpo">
@@ -173,6 +176,31 @@ def _modelos() -> str:
       <p class="nd-lead">De SUVs compactas a superesportivos: escolha o seu NovaDrive e solicite uma proposta.</p>
     </div>
     <div class="nd-modelos">{cards}</div>
+  </div>
+</section>"""
+
+
+def _card_lancamento(lanc: conteudo.Lancamento) -> str:
+    return f"""<article class="nd-lanc">
+  <div class="nd-lanc__foto">
+    <img src="{IMG}/{lanc.imagem}" alt="{esc(lanc.nome)}, próximo lançamento NovaDrive" loading="lazy" width="{FOTO_LARGURA}" height="{FOTO_ALTURA}">
+    <span class="nd-pilula"><i></i>Em breve</span>
+  </div>
+  <div class="nd-lanc__corpo"><h3 class="nd-lanc__nome">{esc(lanc.nome)}</h3></div>
+</article>"""
+
+
+def _lancamentos() -> str:
+    cards = "".join(_card_lancamento(lanc) for lanc in conteudo.LANCAMENTOS)
+    return f"""
+<section class="nd-secao nd-secao--sequencia" id="lancamentos" aria-labelledby="nd-lanc-titulo">
+  <div class="nd-wrap">
+    <div class="nd-secao__cab">
+      <div><span class="nd-eyebrow">Próximos lançamentos</span>
+        <h2 class="nd-h2" id="nd-lanc-titulo">{len(conteudo.LANCAMENTOS)} novidades a caminho.</h2></div>
+      <p class="nd-lead">Os próximos veículos da marca. Preços e especificações ainda não foram divulgados.</p>
+    </div>
+    <div class="nd-lancamentos">{cards}</div>
   </div>
 </section>"""
 
@@ -262,7 +290,7 @@ def html_home() -> str:
     """HTML completo da homepage."""
     return (
         '<div class="nd-home">'
-        + _subnav() + _hero() + _tecnologia() + _modelos()
+        + _subnav() + _hero() + _tecnologia() + _modelos() + _lancamentos()
         + _presenca() + _manifesto() + _contato() + _rodape()
         + "</div>"
     )

@@ -91,3 +91,51 @@ def test_ctas_usam_o_contato_oficial(html):
 def test_ancoras_da_navegacao_existem(html):
     for ancora in re.findall(r'href="#([\w-]+)"', html):
         assert f'id="{ancora}"' in html, f"âncora sem destino: #{ancora}"
+
+
+# ---------------------------------------------------------------------------
+# Fotos de veículo e próximos lançamentos
+# ---------------------------------------------------------------------------
+
+_IMG = _RAIZ / "static" / "img"
+
+
+def _cards_com_foto():
+    return [*ch.MODELOS, *ch.LANCAMENTOS]
+
+
+def test_cada_foto_de_veiculo_e_usada_uma_vez_e_existe():
+    fotos = [c.imagem for c in _cards_com_foto()]
+    assert len(fotos) == len(set(fotos)), "a mesma foto em dois cards"
+    for foto in fotos:
+        assert (_IMG / foto).is_file(), f"arquivo ausente: {foto}"
+
+
+def test_nenhuma_foto_de_veiculo_sobra_em_static():
+    usadas = {c.imagem for c in _cards_com_foto()}
+    em_disco = {p.name for p in _IMG.iterdir() if p.name.startswith(("modelo-", "lancamento-"))}
+    assert em_disco == usadas
+
+
+def test_fotos_de_veiculo_leves():
+    for c in _cards_com_foto():
+        assert (_IMG / c.imagem).stat().st_size < 150 * 1024, c.imagem
+
+
+def test_hero_usa_a_foto_do_speedfury(html):
+    assert f'src="app/static/img/{ch.modelo("SpeedFury").imagem}"' in html
+
+
+def test_lancamentos_unicos_e_fora_da_linha_atual():
+    nomes = [lanc.nome for lanc in ch.LANCAMENTOS]
+    assert len(nomes) == len(set(nomes))
+    assert not set(nomes) & {m.nome for m in ch.MODELOS}
+
+
+def test_secao_de_lancamentos_sem_preco(html):
+    inicio = html.index('id="lancamentos"')
+    secao = html[inicio:html.index("</section>", inicio)]
+    for lanc in ch.LANCAMENTOS:
+        assert lanc.nome in secao
+    assert "R$" not in secao
+    assert f"{len(ch.LANCAMENTOS)} novidades" in secao

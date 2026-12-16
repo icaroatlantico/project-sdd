@@ -8,6 +8,9 @@
 - [x] Links: âncoras das seções, `mailto:` com assunto por modelo, `tel:`, "Trabalhe Conosco" por e-mail.
 - [x] Testes: os 8 modelos e preços idênticos ao conteúdo oficial, nenhum hex fora dos tokens, `alt` em todas as imagens, nenhum `<form>`/`<input>`.
 - [x] Conferir em screenshot nos tamanhos desktop (1440px) e celular (390px).
+- [x] Trocar as fotos dos modelos pelas fotos novas (16/12/2026): 6 por categoria, hero reusando a do SpeedFury, originais JPEG sem recompressão; AgileXplorer e WorkMaster mantêm as antigas.
+- [x] Criar a seção "Próximos lançamentos" (`#lancamentos`) com as 8 fotos que sobraram: foto, nome, selo "Em breve", sem preço; âncora na sub-navegação e no rodapé.
+- [x] Testes: cada foto usada uma vez, nenhuma sobrando em `static/img/`, fotos < 150 KB, hero com a foto do SpeedFury, lançamentos únicos, fora da linha atual e sem preço.
 
 ## Dependências
 Usa o design system de `04-frontend-ui-ux`. Não depende do banco de dados.

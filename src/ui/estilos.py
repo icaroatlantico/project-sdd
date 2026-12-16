@@ -331,7 +331,7 @@ html, [data-testid="stMain"], [data-testid="stAppViewContainer"] { scroll-behavi
 .nd-numero__rotulo { display: block; font-size: 13px; color: var(--nd-home-texto-terciario); margin-top: 6px; max-width: 20ch; }
 @media (max-width: 420px) { .nd-numeros { grid-template-columns: repeat(2, minmax(0, max-content)); } }
 .nd-hero__visual {
-  position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 786 / 550;
+  position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 10 / 7;
   border: 1px solid var(--nd-home-borda); background: var(--nd-home-superficie);
   box-shadow: 0 50px 120px -50px var(--nd-home-brilho);
 }
@@ -417,6 +417,29 @@ html, [data-testid="stMain"], [data-testid="stAppViewContainer"] { scroll-behavi
 }
 .nd-modelo__cta:hover { color: var(--nd-home-texto) !important; gap: 10px; }
 .nd-modelo__cta .nd-ico { width: 16px; height: 16px; transition: transform .2s ease; }
+
+/* Próximos lançamentos (continuação da vitrine: sem padding no topo) */
+.nd-secao--sequencia { padding-top: 0 !important; }
+.nd-lancamentos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 980px) { .nd-lancamentos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+.nd-lanc {
+  overflow: hidden; border-radius: 20px; background: var(--nd-home-superficie); border: 1px solid var(--nd-home-borda);
+  transition: transform .4s cubic-bezier(.2,.7,.2,1), border-color .4s ease, box-shadow .4s ease;
+}
+.nd-lanc:hover { transform: translateY(-6px); border-color: var(--nd-home-borda-forte); box-shadow: 0 36px 70px -36px var(--nd-home-brilho); }
+.nd-lanc__foto { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--nd-home-superficie-elevada); }
+.nd-lanc__foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.nd-lanc:hover .nd-lanc__foto img { transform: scale(1.05); }
+.nd-lanc__foto .nd-pilula { position: absolute; top: 12px; left: 12px; }
+/* O espaçamento fica no div: o Streamlit sobrescreve padding/line-height de h3. */
+.nd-lanc__corpo { padding: 16px 18px 18px; }
+.nd-lanc__nome { font-family: var(--nd-fonte-display); font-size: 18px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+@media (max-width: 560px) {
+  .nd-lanc { border-radius: 16px; }
+  .nd-lanc__foto .nd-pilula { top: 8px; left: 8px; padding: 5px 10px; font-size: 11.5px; }
+  .nd-lanc__corpo { padding: 12px 12px 14px; }
+  .nd-lanc__nome { font-size: 15px; }
+}
 
 /* Presença global */
 .nd-presenca { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 64px; align-items: center; }

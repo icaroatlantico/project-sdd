@@ -19,7 +19,7 @@ Referências de qualidade usadas na spec 04: [DataDog Effective Dashboards](http
 Navegação por um menu superior único (no celular, ele vira um menu lateral).
 
 ### Início (homepage pública)
-Página institucional escura da NovaDrive Motors: hero com o SpeedFury, pilares de tecnologia, vitrine com os 8 modelos (categoria, descrição oficial, preço e "Solicite uma proposta" por e-mail), presença global com o mapa de exportação, manifesto, contato e "Trabalhe Conosco". Todo o texto vem do conteúdo oficial (`docs/referencias/conteudo-oficial-homepage.txt`), transcrito em `src/conteudo_home.py`. A página não tem formulário nem script.
+Página institucional escura da NovaDrive Motors: hero com o SpeedFury, pilares de tecnologia, vitrine com os 8 modelos (categoria, descrição oficial, preço e "Solicite uma proposta" por e-mail), próximos lançamentos (8 veículos com foto e nome, sem preço), presença global com o mapa de exportação, manifesto, contato e "Trabalhe Conosco". Todo o texto factual vem do conteúdo oficial (`docs/referencias/conteudo-oficial-homepage.txt`), transcrito em `src/conteudo_home.py`. A página não tem formulário nem script.
 
 ### Área corporativa
 Login mockado (app local, sem backend): `ricardo`/`novadrive` (perfil executivo), `fernanda`/`novadrive` (perfil comercial), `admin`/`novadrive` (acesso total). Depois de entrar, um hub mostra os painéis do perfil, com o propósito de cada um.
@@ -74,7 +74,7 @@ src/
     home.py                     #   HTML da homepage (função pura)
 static/
   fonts/                        # Inter e Sora (WOFF2, licença OFL)
-  img/                          # Logo, emblema, favicon, fotos dos modelos, hero, mapa
+  img/                          # Logo, emblema, favicon, fotos (modelo-*, lancamento-*), mapa
 tests/                          # Testes automatizados (pytest)
 specs/<pasta>/                  # requirements.md, design.md, tasks.md por spec
 docs/diagrama-banco-dados.png   # Diagrama do banco de dados
@@ -131,7 +131,7 @@ Os testes cobrem:
 - **Regras de negócio:** períodos e comparação, projeção (run-rate) e formatação pt-BR.
 - **Design system:** nenhuma cor fora dos tokens no CSS, no HTML, nos gráficos e no `config.toml`.
 - **Gráficos:** sem eixo duplo, donut com no máximo 5 fatias, barras com até 24px e linha de 2px.
-- **Homepage:** modelos, preços e textos idênticos ao conteúdo oficial, `alt` em toda imagem, nenhum `<form>`/`<input>`/`<script>`.
+- **Homepage:** modelos, preços e textos idênticos ao conteúdo oficial, `alt` em toda imagem, nenhum `<form>`/`<input>`/`<script>`; cada foto de veículo usada uma vez, nenhuma sobrando em `static/img/`, lançamentos sem preço.
 - **Acesso:** menu por perfil e login mockado.
 
 ## Regras técnicas
