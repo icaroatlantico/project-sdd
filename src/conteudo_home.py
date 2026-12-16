@@ -6,10 +6,10 @@ oficiais (inteiros ou trechos), e os destaques numéricos são *derivados*
 deste conteúdo (contagem de modelos, menor preço), nunca digitados à mão.
 Teste: tests/test_home.py confere modelos, preços e trechos contra o arquivo.
 
-Fotos: 6 modelos e os próximos lançamentos usam as fotos enviadas pelo
+Fotos: os 8 modelos e os próximos lançamentos usam as fotos enviadas pelo
 responsável do projeto em 16/12/2026 (JPEG 832×468, originais sem
-recompressão). AgileXplorer e WorkMaster mantêm a foto do site oficial, porque
-nenhuma foto nova é da mesma categoria (decisão do responsável).
+recompressão). A do SpeedFury (também no hero) é a versão web, 1664×936 WebP,
+gerada do original 4K em `docs/referencias/fotos-originais/`.
 """
 
 from __future__ import annotations
@@ -23,65 +23,81 @@ class Modelo:
     categoria: str
     descricao: str
     preco: int
-    imagem: str          # arquivo em static/img/
+    imagem: str  # arquivo em static/img/
 
 
 MODELOS: tuple[Modelo, ...] = (
     Modelo(
-        "AgileXplorer", "SUV Compacta",
+        "AgileXplorer",
+        "SUV Compacta",
         "Uma SUV compacta que combina design moderno, eficiência no consumo de "
         "combustível e uma experiência de condução dinâmica, ideal para a vida "
         "urbana e escapadas de fim de semana.",
-        250_000, "modelo-agilexplorer.webp",
+        250_000,
+        "modelo-agilexplorer.jpg",
     ),
     Modelo(
-        "VoyageRoamer", "SUV Média",
+        "VoyageRoamer",
+        "SUV Média",
         "Esta SUV média oferece um equilíbrio perfeito entre conforto e "
         "versatilidade. Equipada com tecnologia avançada, é perfeita para "
         "famílias que procuram aventura com estilo e segurança.",
-        350_000, "modelo-voyageroamer.jpg",
+        350_000,
+        "modelo-voyageroamer.jpg",
     ),
     Modelo(
-        "EcoPrestige", "SUV Premium Híbrida",
+        "EcoPrestige",
+        "SUV Premium Híbrida",
         "Uma SUV premium híbrida que define novos padrões em luxo e "
         "sustentabilidade. Com um interior requintado e desempenho excepcional, "
         "proporciona uma experiência de condução silenciosa e eficiente.",
-        500_000, "modelo-ecoprestige.jpg",
+        500_000,
+        "modelo-ecoprestige.jpg",
     ),
     Modelo(
-        "WorkMaster", "Camionete Média",
+        "WorkMaster",
+        "Camionete Média",
         "A camionete média para quem valoriza confiabilidade e força. Com grande "
         "capacidade de carga e um motor robusto, está pronta para enfrentar "
         "qualquer desafio, seja no trabalho ou lazer.",
-        280_000, "modelo-workmaster.webp",
+        280_000,
+        "modelo-workmaster.jpg",
     ),
     Modelo(
-        "DoubleDuty", "Camionete Cabine Dupla",
+        "DoubleDuty",
+        "Camionete Cabine Dupla",
         "Esta camionete de cabine dupla combina funcionalidade e conforto. Ideal "
         "para quem precisa de um veículo de trabalho versátil durante a semana e "
         "uma opção confortável para a família nos fins de semana.",
-        320_000, "modelo-doubleduty.jpg",
+        320_000,
+        "modelo-doubleduty.jpg",
     ),
     Modelo(
-        "SpeedFury", "Superesportivo",
+        "SpeedFury",
+        "Superesportivo",
         "Um superesportivo que oferece desempenho excepcional e um design "
         "arrojado. Com uma aceleração impressionante e manuseio preciso, é a "
         "escolha perfeita para os entusiastas da velocidade.",
-        800_000, "modelo-speedfury.jpg",
+        800_000,
+        "modelo-speedfury.webp",
     ),
     Modelo(
-        "TrailConqueror", "Off-road",
+        "TrailConqueror",
+        "Off-road",
         "Projetado para os aventureiros, este veículo off-road combina "
         "durabilidade e capacidade. Pronto para enfrentar qualquer terreno, "
         "oferece uma experiência emocionante em trilhas e caminhos desafiadores.",
-        400_000, "modelo-trailconqueror.jpg",
+        400_000,
+        "modelo-trailconqueror.jpg",
     ),
     Modelo(
-        "ElegantCruise", "Sedã",
+        "ElegantCruise",
+        "Sedã",
         "Um sedã elegante que se destaca pelo conforto e desempenho. Com um "
         "design sofisticado e recursos tecnológicos de ponta, oferece uma viagem "
         "tranquila e luxuosa, seja para negócios ou lazer.",
-        300_000, "modelo-elegantcruise.jpg",
+        300_000,
+        "modelo-elegantcruise.jpg",
     ),
 )
 
@@ -91,7 +107,7 @@ class Lancamento:
     """Próximo lançamento: só nome e foto (não há preço nem ficha divulgados)."""
 
     nome: str
-    imagem: str          # arquivo em static/img/
+    imagem: str  # arquivo em static/img/
 
 
 # Nomes como o responsável do projeto deu às fotos (16/12/2026). Ordem:
@@ -136,7 +152,7 @@ FRASE_MANIFESTO = (
     "movem, mas também inspiram."
 )
 
-PAISES_EXPORTACAO = 50   # "mais de 50 países" (conteúdo oficial)
+PAISES_EXPORTACAO = 50  # "mais de 50 países" (conteúdo oficial)
 
 CONTATO_ENDERECO = "Rua Santos da Siva, 123 - Cidade Intermediária, SP"
 CONTATO_EMAIL = "contato@novadrivemotors.com"

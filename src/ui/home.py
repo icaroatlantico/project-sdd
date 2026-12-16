@@ -15,7 +15,7 @@ from src.ui.componentes import esc, icone
 from src.ui.tokens import CORES_SEMANTICAS as C
 
 IMG = "app/static/img"
-# Fotos de veículo em 16:9 (as novas têm 832×468; width/height só reservam a proporção).
+# Fotos de veículo em 16:9 (832×468; a do SpeedFury, 1664×936). width/height só reservam a proporção.
 FOTO_LARGURA, FOTO_ALTURA = 832, 468
 
 # Traços dos ícones (24x24). Viram <img> decorativo via `componentes.icone`,

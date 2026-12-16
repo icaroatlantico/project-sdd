@@ -10,6 +10,7 @@
 - [x] Conferir em screenshot nos tamanhos desktop (1440px) e celular (390px).
 - [x] Trocar as fotos dos modelos pelas fotos novas (16/12/2026): 6 por categoria, hero reusando a do SpeedFury, originais JPEG sem recompressão; AgileXplorer e WorkMaster mantêm as antigas.
 - [x] Criar a seção "Próximos lançamentos" (`#lancamentos`) com as 8 fotos que sobraram: foto, nome, selo "Em breve", sem preço; âncora na sub-navegação e no rodapé.
+- [x] Fotos do AgileXplorer e do WorkMaster (Allander e Reclaimer) e versão web 1664×936 WebP da foto 4K do SpeedFury; original 4K em `docs/referencias/fotos-originais/` (16/12/2026).
 - [x] Testes: cada foto usada uma vez, nenhuma sobrando em `static/img/`, fotos < 150 KB, hero com a foto do SpeedFury, lançamentos únicos, fora da linha atual e sem preço.
 
 ## Dependências

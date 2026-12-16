@@ -33,10 +33,10 @@ Menu superior → página Início → `render()` em `src/paginas/home.py` → CS
 | `logo-horizontal-claro.png` / `-escuro.png` | logo oficial: fundo removido por "color to alpha" sobre `#000d1b`, emblema + wordmark lado a lado; versão escura tingida de navy para o app claro |
 | `emblema-claro.png` / `-escuro.png`, `favicon.png` | emblema recortado (ícone da aba e da área corporativa) |
 | `logo-vertical-claro.png` | logo completo transparente (login) |
-| `modelo-<nome>.jpg` (6) | fotos enviadas pelo responsável do projeto (16/12/2026), renders de estúdio 832×468 (16:9), mantidas byte a byte (sem recompressão), 40–50 KB. Escolhidas pela categoria: SpeedFury ← Thrax, TrailConqueror ← Canis Mesa, EcoPrestige ← Big Shot Baller, VoyageRoamer ← Charred Toros, DoubleDuty ← Smuggler Caracara, ElegantCruise ← "Ford Taurus" |
-| `modelo-agilexplorer.webp`, `modelo-workmaster.webp` | fotos oficiais antigas (720×405, WebP q82), mantidas porque nenhuma foto nova é de SUV compacta nem de camionete média (decisão do responsável) |
+| `modelo-<nome>.jpg` (7) | fotos enviadas pelo responsável do projeto (16/12/2026), renders de estúdio 832×468 (16:9), mantidas byte a byte (sem recompressão), 40–50 KB. Escolhidas pela categoria: AgileXplorer ← Allander, VoyageRoamer ← Charred Toros, EcoPrestige ← Big Shot Baller, WorkMaster ← Reclaimer, DoubleDuty ← Smuggler Caracara, TrailConqueror ← Canis Mesa, ElegantCruise ← "Ford Taurus" |
+| `modelo-speedfury.webp` | versão web da foto 4K do SpeedFury (Thrax): 1664×936 (2× de 832, nítida no hero em tela retina), Lanczos, WebP q86, ~90 KB. O original (2688×1512, 1,9 MB) fica fora do `static/`, em `docs/referencias/fotos-originais/modelo-speedfury-4k.jpeg`, para gerar novas versões |
 | `lancamento-<nome>.jpg` (8) | as fotos novas que sobraram (mesmo formato), usadas nos próximos lançamentos |
-| hero | reusa `modelo-speedfury.jpg`, recortada por `object-fit: cover` na moldura 10:7 |
+| hero | reusa `modelo-speedfury.webp`, recortada por `object-fit: cover` na moldura 10:7 |
 | `mapa-presenca.webp` | mapa oficial recolorido: laranja → azul da marca, cinza → ardósia, branco → transparente |
 
 ## Decisões Técnicas
@@ -51,7 +51,7 @@ Menu superior → página Início → `render()` em `src/paginas/home.py` → CS
 - O endereço oficial diz "Rua Santos da **Siva**" (provável erro de digitação de "Silva"). Mantido como no conteúdo oficial até a marca confirmar.
 - O e-mail oficial é `contato@novadrivemotors.com` (sem `.br`), diferente do domínio do site. Mantido como no conteúdo.
 - O rodapé oficial diz "© 2024". Mantido como no conteúdo; atualizar o ano é decisão da marca.
-- As fotos novas têm 832×468, a maior resolução disponível; ampliar não acrescenta detalhe. Em telas retina, o hero pode ficar levemente suave. Substituir quando houver originais maiores.
-- AgileXplorer e WorkMaster ainda usam as fotos antigas, com outra luz e fundo; trocar quando houver fotos dessas categorias no mesmo estilo de estúdio.
+- As fotos dos cards têm 832×468, a maior resolução enviada; ampliar não acrescenta detalhe. Nos cards (~300px) isso basta até em tela retina. O hero usa a versão de 1664px do SpeedFury.
+- O original 4K do SpeedFury tem uma credencial de conteúdo C2PA da Google ("Google Media Processing Services"), o que indica ampliação ou processamento por IA. A versão web não carrega essa credencial, porque redimensionar invalida a assinatura; o original continua com ela.
 - Direito de uso das fotos novas: confirmar antes de publicar fora do uso interno. Elas parecem renders de jogo, e a foto da DoubleDuty mostra a marca "VAPID" na grade e na porta.
 - O mapa não diz explicitamente quais países são de exportação; a legenda "países de exportação" interpreta o destaque do mapa oficial, que aparece ao lado do texto sobre exportação.

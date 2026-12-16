@@ -15,7 +15,7 @@ Pergunta: O site atual pode servir de base (conteúdo e imagens)? Resposta (no p
 
 Pergunta: As 14 fotos novas substituem as 8 dos modelos? Resposta: sim, "substituir todas as imagens de veículos atuais"; as que sobrarem vão para "uma lista de próximos lançamentos da marca". (16/12/2026)
 
-Pergunta: Nenhuma foto nova é de SUV compacta (AgileXplorer) nem de camionete média (WorkMaster). O que fazer com esses dois? Resposta: manter as imagens antigas. (16/12/2026)
+Pergunta: Nenhuma foto nova é de SUV compacta (AgileXplorer) nem de camionete média (WorkMaster). O que fazer com esses dois? Resposta: manter as imagens antigas. (16/12/2026) Atualização: o responsável enviou depois as fotos dos dois (SUV compacta e picape média) e uma versão 4K da foto do SpeedFury, para usar no lugar da de 832px. (16/12/2026)
 
 ## User stories
 - O sistema deve exibir um hero com o logo, uma chamada principal derivada do conteúdo oficial, o texto de proposta de valor e botões para "Conheça os modelos" e "Solicite uma proposta" quando a homepage for aberta.
