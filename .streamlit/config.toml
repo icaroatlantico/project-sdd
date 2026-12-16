@@ -1,11 +1,43 @@
-# Tema do design system NovaDrive (modo claro — paleta validada do skill dataviz).
-[theme]
-base = "light"
-primaryColor = "#257de0"
-backgroundColor = "#f9f9f9"
-secondaryBackgroundColor = "#ffffff"
-textColor = "#191919"
-font = "sans serif"
+# Tema nativo do Streamlit espelhando os tokens de src/ui/tokens.py (spec 04).
+# Toda cor daqui precisa existir nos tokens (garantido por tests/test_ui_tokens.py).
+
+[server]
+# Serve static/ em app/static/... (fontes e imagens locais, sem CDN em runtime).
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1b64be"              # acao (azul 550, contraste AA com branco)
+backgroundColor = "#f5f7fa"           # pagina (ardósia 50)
+secondaryBackgroundColor = "#eef1f5"  # superficie_sutil (ardósia 100)
+textColor = "#141b2b"                 # texto_primario (ardósia 900)
+linkColor = "#1b64be"
+borderColor = "#e3e7ee"               # ardósia 200
+showWidgetBorder = true
+baseRadius = "8px"                    # raio_controle
+font = "Inter, sans-serif"
+headingFont = "Sora, Inter, sans-serif"
+dataframeHeaderBackgroundColor = "#eef1f5"
+# Paleta categórica validada (skill dataviz), na ordem fixa dos slots.
+chartCategoricalColors = [
+    "#257de0", "#f47230", "#00b894", "#f2a600",
+    "#ee7fac", "#008a17", "#6a4ce2", "#ec4647",
+]
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-wght-normal.woff2"
+weight = "100 900"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Sora"
+url = "app/static/fonts/sora-latin-wght-normal.woff2"
+weight = "100 800"
+style = "normal"

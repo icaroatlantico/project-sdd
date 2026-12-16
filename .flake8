@@ -1,0 +1,8 @@
+[flake8]
+max-line-length = 100
+exclude = .venv,.git,__pycache__
+# Templates HTML/CSS e prosa Markdown: linhas longas são conteúdo, não código.
+per-file-ignores =
+    src/ui/home.py:E501
+    src/ui/estilos.py:E501
+    src/textos_paineis.py:E501

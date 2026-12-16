@@ -17,3 +17,9 @@ Filtro (concessionária + período) -> queries agregadas (spec `01-acesso-dados`
 
 ## Riscos / pontos em aberto
 - Se `veiculo.valor` mudar ao longo do tempo (sem histórico de preço no modelo atual), o desconto de vendas antigas pode ficar impreciso. Assumir que `veiculos.valor` é o preço vigente, documentar limitação.
+
+## Atualizações (spec `04-frontend-ui-ux`, 16/12/2026)
+- Modelos mais vendidos: donut com os 4 mais vendidos + "Outros" (5 fatias), com a tabela completa dos modelos ao lado. Mantém o pedido de "participação" da Fernanda dentro do limite de fatias das guidelines de qualidade.
+- Filtros (período + concessionária) saem da sidebar e vão para a barra de filtros no topo.
+- Ranking e desconto por vendedor agrupados por `id_vendedores` (há vendedores homônimos em unidades diferentes).
+- Especificação completa do painel (propósito, métricas, layout, interatividade): `specs/04-frontend-ui-ux/design.md`.

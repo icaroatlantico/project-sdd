@@ -1,8 +1,11 @@
-streamlit
-sqlalchemy
-psycopg2-binary
-python-dotenv
-pandas
-plotly
-altair
-pytest
+# Aplicação
+# Streamlit fixado na major 1: o CSS usa data-testid internos (spec 04, riscos).
+streamlit>=1.68,<2
+plotly>=6
+pandas>=2.2
+sqlalchemy>=2.0
+psycopg2-binary>=2.9
+python-dotenv>=1.0
+
+# Testes
+pytest>=8
