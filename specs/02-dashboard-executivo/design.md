@@ -16,3 +16,9 @@ Fitro de data (sidebar) -> funções de `queries.py` (da spec 01) -> cache -> ag
 
 ## Riscos / pontos em aberto
 - Run-rate é uma estimativa ingênua e pode enganar em meses com sazonalidade forte. Documentar esta limitação na própria tela (tooltip).
+
+## Atualizações (spec `04-frontend-ui-ux`, 16/12/2026)
+- Filtro de período sai da sidebar e vai para a barra de filtros no topo do painel (padrão único dos painéis).
+- Comparação por cidade implementada junto da comparação por estado (antes só estado).
+- Correção na camada de dados: o período passa a incluir o último dia inteiro (`data_venda` é `timestamptz`).
+- Especificação completa do painel (propósito, métricas, layout, interatividade): `specs/04-frontend-ui-ux/design.md`.

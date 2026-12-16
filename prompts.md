@@ -4,7 +4,7 @@
 
 > Implemente `specs/01-acesso-dados`. Antes de codar, apresente um plano curto e confirme as tabelas/colunas do diagrama que serão usadas.
 
-Troque `01-acesso-dados` pela próxima pasta (`02-dashboard-executivo`,`03-analise-comercial`) conforme avançar.
+Troque `01-acesso-dados` pela próxima pasta (`02-dashboard-executivo`, `03-analise-comercial`, `04-frontend-ui-ux`, `05-homepage`) conforme avançar.
 
 ## Revisar uma implementação
 
