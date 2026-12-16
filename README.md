@@ -2,6 +2,10 @@
 
 Painel somente leitura sobre o banco de dados PostgreSQL de uma rede de concessionárias, construído em Python + Streamlit. Projeto utilizando técnicas de Spec-Driven Development (SDD) com Claude Code.
 
+![Homepage da NovaDrive Motors: chamada principal, foto do SpeedFury e destaques numéricos](docs/prints/home-hero.webp)
+
+<sub>Prints da versão atual, tirados em 16/12/2026 com o período padrão "Mês atual" (a base tem vendas a partir de 12/12/2026). As demais telas estão em [Funcionalidades](#funcionalidades).</sub>
+
 ## Status do projeto
 
 As 5 specs estão implementadas:
@@ -21,8 +25,17 @@ Navegação por um menu superior único (no celular, ele vira um menu lateral).
 ### Início (homepage pública)
 Página institucional escura da NovaDrive Motors: hero com o SpeedFury, pilares de tecnologia, vitrine com os 8 modelos (categoria, descrição oficial, preço e "Solicite uma proposta" por e-mail), próximos lançamentos (8 veículos com foto e nome, sem preço), presença global com o mapa de exportação, manifesto, contato e "Trabalhe Conosco". Todo o texto factual vem do conteúdo oficial (`docs/referencias/conteudo-oficial-homepage.txt`), transcrito em `src/conteudo_home.py`. A página não tem formulário nem script.
 
+![Vitrine com os 8 modelos: foto, categoria, descrição oficial, preço e "Solicite uma proposta"](docs/prints/home-modelos.webp)
+
+![Próximos lançamentos: 8 veículos com foto, nome e selo "Em breve", sem preço](docs/prints/home-lancamentos.webp)
+
 ### Área corporativa
 Login mockado (app local, sem backend): `ricardo`/`novadrive` (perfil executivo), `fernanda`/`novadrive` (perfil comercial), `admin`/`novadrive` (acesso total). Depois de entrar, um hub mostra os painéis do perfil, com o propósito de cada um.
+
+<p>
+  <img src="docs/prints/login.webp" width="32%" alt="Login da área corporativa, com a lista de usuários de demonstração">
+  <img src="docs/prints/area-corporativa.webp" width="65%" alt="Hub da área corporativa com os dois painéis e o propósito de cada um">
+</p>
 
 ### Dashboard Executivo
 Responde se a rede está vendendo mais ou menos que antes e quais unidades carregam ou pesam o resultado. Os grupos aparecem nesta ordem:
@@ -32,6 +45,10 @@ Responde se a rede está vendendo mais ou menos que antes e quais unidades carre
 4. **Estados ou cidades.**
 
 Cada gráfico tem tabela equivalente.
+
+![Dashboard Executivo: cabeçalho com propósito e responsáveis, barra de filtros, indicadores com sparkline e evolução diária com a média](docs/prints/executivo-visao-geral.webp)
+
+![Dashboard Executivo: todas as concessionárias ranqueadas, com a média por unidade e a tabela equivalente](docs/prints/executivo-concessionarias.webp)
 
 ### Análise Comercial
 Responde quem vende mais, a que preço e com quanto desconto. Os grupos aparecem nesta ordem:
@@ -43,10 +60,23 @@ Responde quem vende mais, a que preço e com quanto desconto. Os grupos aparecem
 
 A taxa de conversão de funil e os veículos parados no pátio estão fora do escopo, porque o banco não tem tabela de leads/visitas nem de estoque.
 
+![Análise Comercial: indicadores com o ticket médio em destaque e ranking de vendedores com a tabela completa](docs/prints/comercial-visao-geral.webp)
+
+![Análise Comercial: donut dos modelos (4 primeiros e "Outros") e desconto médio por vendedor](docs/prints/comercial-modelos-desconto.webp)
+
 ### Filtros e regras comuns
 - Barra única de filtros acima do conteúdo. **Período:** Mês atual, Últimos 7/30/90 dias ou Personalizado. O período é mantido ao trocar de painel.
 - **Comparação:** "Mês atual" usa os mesmos dias do mês anterior; os demais períodos, a janela anterior de mesma duração. Sem vendas na comparação, o painel mostra "sem base de comparação".
 - **Cabeçalho de cada painel:** traz propósito, responsável, dono dos dados, período, comparação, fuso (UTC, o do banco), hora de geração e frequência de atualização. Cada painel também tem um "Como ler este painel".
+
+### No celular
+O layout se adapta a telas estreitas: as colunas se empilham, o menu superior vira menu lateral e as tabelas rolam na horizontal.
+
+<p>
+  <img src="docs/prints/celular-home.webp" width="32%" alt="Homepage no celular">
+  <img src="docs/prints/celular-executivo.webp" width="32%" alt="Indicadores do Dashboard Executivo no celular">
+  <img src="docs/prints/celular-comercial.webp" width="32%" alt="Ranking de vendedores da Análise Comercial no celular">
+</p>
 
 ## Estrutura
 
@@ -78,7 +108,8 @@ static/
 tests/                          # Testes automatizados (pytest)
 specs/<pasta>/                  # requirements.md, design.md, tasks.md por spec
 docs/diagrama-banco-dados.png   # Diagrama do banco de dados
-docs/referencias/               # Guias de referência e conteúdo oficial da homepage
+docs/referencias/               # Guias de referência, conteúdo oficial da homepage e fotos originais
+docs/prints/                    # Prints da versão atual (usados neste README)
 .streamlit/config.toml          # Tema nativo (espelha os tokens), arquivos estáticos
 CLAUDE.md                       # Regras técnicas não negociáveis do projeto
 prompts.md                      # Prompts prontos para implementar cada spec
